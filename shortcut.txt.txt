@@ -1,0 +1,103 @@
+Codeshare logo
+ ShareSign UpLog In
+1
+# PowerShell startup
+2
+Windows PowerShell
+3
+Copyright (C) Microsoft Corporation. All rights reserved.
+4
+​
+5
+# ℹ️ Suggestion to upgrade PowerShell
+6
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+7
+​
+8
+# ✅ List all files/folders on Desktop
+9
+PS C:\Users\rishi\Desktop> ls
+10
+​
+11
+# ✅ Create a new directory for Git project
+12
+PS C:\Users\rishi\Desktop> mkdir github_explain  # 📁 Create project folder
+13
+​
+14
+# ✅ Move into the new folder
+15
+PS C:\Users\rishi\Desktop> cd github_explain  # 📂 Enter folder
+16
+​
+17
+# ✅ Initialize Git repository
+18
+PS C:\Users\rishi\Desktop\github_explain> git init  # 🧱 Start Git tracking
+19
+​
+20
+# 📁 Check if .git folder created
+21
+PS C:\Users\rishi\Desktop\github_explain> ls -force  # 👀 View hidden .git
+22
+​
+23
+# 📁 View internal structure of .git
+24
+PS C:\Users\rishi\Desktop\github_explain> ls .git  # ⚙️ Git repo metadata
+25
+​
+26
+# ✅ Create a text file only if it doesn't exist
+27
+PS C:\Users\rishi\Desktop\github_explain> if (-not (Test-Path "name.txt")) { New-Item "name.txt" -ItemType File }  # 📝 Create file safely
+28
+​
+29
+# ✅ Check Git status
+30
+PS C:\Users\rishi\Desktop\github_explain> git status  # 📌 Shows untracked files
+31
+​
+32
+# ⚠️ Git can't commit without username/email
+33
+fatal: unable to auto-detect email address (got 'rishi@RISHI.(none)')
+34
+​
+35
+# ✅ Set Git global user details (only once per system)
+36
+PS C:\Users\rishi\Desktop\github_explain> git config --global user.name "Rishi Raj"  # 👤 Set user name
+37
+PS C:\Users\rishi\Desktop\github_explain> git config --global user.email "rishirajpro9@gmail.com"  # 📧 Set email
+38
+​
+39
+# ✅ Stage all files
+40
+PS C:\Users\rishi\Desktop\github_explain> git add .  # ➕ Add all to staging
+41
+​
+42
+# ✅ Commit with message
+43
+PS C:\Users\rishi\Desktop\github_explain> git commit -m "Initial commit with two files"  # 💾 Save snapshot
+44
+​
+45
+# ✅ Check again: working tree clean
+46
+PS C:\Users\rishi\Desktop\github_explain> git status  # 🧹 Nothing left to commit
+47
+​
+
+
+
+
+
+px
+Hide Ads
