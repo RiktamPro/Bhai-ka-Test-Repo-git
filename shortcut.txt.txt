@@ -1,103 +1,229 @@
-Codeshare logo
- ShareSign UpLog In
-1
 # PowerShell startup
-2
 Windows PowerShell
-3
 Copyright (C) Microsoft Corporation. All rights reserved.
-4
-​
-5
+
 # ℹ️ Suggestion to upgrade PowerShell
-6
 Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
-7
-​
-8
+
 # ✅ List all files/folders on Desktop
-9
 PS C:\Users\rishi\Desktop> ls
-10
-​
-11
+
 # ✅ Create a new directory for Git project
-12
 PS C:\Users\rishi\Desktop> mkdir github_explain  # 📁 Create project folder
-13
-​
-14
+
 # ✅ Move into the new folder
-15
 PS C:\Users\rishi\Desktop> cd github_explain  # 📂 Enter folder
-16
-​
-17
+
 # ✅ Initialize Git repository
-18
 PS C:\Users\rishi\Desktop\github_explain> git init  # 🧱 Start Git tracking
-19
-​
-20
+
 # 📁 Check if .git folder created
-21
 PS C:\Users\rishi\Desktop\github_explain> ls -force  # 👀 View hidden .git
-22
-​
-23
+
 # 📁 View internal structure of .git
-24
 PS C:\Users\rishi\Desktop\github_explain> ls .git  # ⚙️ Git repo metadata
-25
-​
-26
+
 # ✅ Create a text file only if it doesn't exist
-27
 PS C:\Users\rishi\Desktop\github_explain> if (-not (Test-Path "name.txt")) { New-Item "name.txt" -ItemType File }  # 📝 Create file safely
-28
-​
-29
+
 # ✅ Check Git status
-30
 PS C:\Users\rishi\Desktop\github_explain> git status  # 📌 Shows untracked files
-31
-​
-32
+
 # ⚠️ Git can't commit without username/email
-33
 fatal: unable to auto-detect email address (got 'rishi@RISHI.(none)')
-34
-​
-35
+
 # ✅ Set Git global user details (only once per system)
-36
 PS C:\Users\rishi\Desktop\github_explain> git config --global user.name "Rishi Raj"  # 👤 Set user name
-37
 PS C:\Users\rishi\Desktop\github_explain> git config --global user.email "rishirajpro9@gmail.com"  # 📧 Set email
-38
-​
-39
+
 # ✅ Stage all files
-40
 PS C:\Users\rishi\Desktop\github_explain> git add .  # ➕ Add all to staging
-41
-​
-42
+
 # ✅ Commit with message
-43
 PS C:\Users\rishi\Desktop\github_explain> git commit -m "Initial commit with two files"  # 💾 Save snapshot
-44
-​
-45
+
 # ✅ Check again: working tree clean
-46
 PS C:\Users\rishi\Desktop\github_explain> git status  # 🧹 Nothing left to commit
-47
-​
+
+# ✅ Open file to edit
+PS C:\Users\rishi\Desktop\github_explain> code name.txt  # ✍️ Edit in VS Code
+
+# ✅ Check file content
+PS C:\Users\rishi\Desktop\github_explain> cat name.txt  # 📄 View content
+
+# ✅ Git sees changes in file
+PS C:\Users\rishi\Desktop\github_explain> git status  # 👁 Modified file detected
+
+# ✅ Stage the modified file
+PS C:\Users\rishi\Desktop\github_explain> git add .  # ➕ Stage again
+
+# ✅ Confirm staged
+PS C:\Users\rishi\Desktop\github_explain> git status  # ✅ Ready to commit
+
+# ⚠️ Mistakenly typed restore (meant restore --staged)
+PS C:\Users\rishi\Desktop\github_explain> git restore name.txt  # 🧽 Restored working copy
+
+# ⚠️ Still staged, didn't unstaged
+PS C:\Users\rishi\Desktop\github_explain> git status
+
+# ✅ Restaged just in case
+PS C:\Users\rishi\Desktop\github_explain> git add .  # 🗂️ Ensure staging
+
+# ✅ Final commit after edit
+PS C:\Users\rishi\Desktop\github_explain> git commit -m "saved"  # 💾 Save update
+
+# ✅ Check again, clean tree
+PS C:\Users\rishi\Desktop\github_explain> git status  # 🎉 All clean
 
 
 
 
+# ✅ Add all current files to staging
+git add .  # ➕ Stage everything (modified + new)
 
-px
-Hide Ads
+# ✅ Commit staged files with message
+git commit -m"Initial commit with 4 files"  # 💾 Commit snapshot
+
+# ✅ Check status: everything is committed
+git status  # ✅ Clean working tree
+
+# 🧾 Read file contents
+cat name.txt  # 📄 View what's in the file
+
+# 👁 File changed, not staged yet
+git status  # ⚠️ Shows file was edited but not staged
+
+# ➕ Add changes to staging area
+git add .  # 📥 Stage again
+
+# 💾 Commit updated file
+git commit -m"Saved"  # 📌 Commit changes
+
+# ✅ Confirm all changes committed
+git status  # ✅ Clean tree again
+
+# 📜 View full commit history
+git log  # 📚 Shows all commits
+
+# ⏪ Reset to an older commit (go back in time)
+git reset 387ff6cc181a22b7a7725b8046dfa7b62d694270  # ⏳ Rollback to earlier commit
+
+# 📜 View updated commit history after reset
+git log  # 🔁 HEAD now points to older commit
+
+# 👁️ Status shows what changed after reset
+git status  # 🔄 Modified files + untracked files
+
+# ➕ Stage all files again
+git add .  # ✅ Prepare all for commit again
+
+# ✅ Confirm files staged
+git status  # 👀 Shows what's ready
+
+# ⚠️ Redundant check (you used name.txt instead of test.txt)
+if (-not (Test-Path "name.txt")) { New-Item "test.txt" -ItemType File }  # ⚠️ Wrong check, but harmless
+
+# ✅ Actually create test.txt if missing
+if (-not (Test-Path "test.txt")) { New-Item "test.txt" -ItemType File }  # ✅ Correct safe creation
+
+# 📝 Edit test.txt with new content
+cat test.txt  # ✍️ View content
+
+# 🧪 Check current changes
+git status  # 🧾 Shows staged, modified, and untracked files
+
+# ➕ Stage all again
+git add .  # 📥 Stage untracked/modified files
+
+# ✅ Confirm staging status
+git status  # ✅ Ready to commit
+
+# 📦 Save current state without committing (temp backup)
+git stash  # 📥 Stash = Temporary shelf for work in progress
+
+# 📜 Log remains same, stash is separate
+git log  # 📚 Still on same commit
+
+# 🔁 Trying to commit again without changing anything
+git add .
+git commit -m"saved 4 files"  # ❌ Nothing to commit (stashed previously)
+
+# ✅ Final check
+git status  # ✅ All clean
+
+# 📜 Still on same commit before stash
+git log  # 🔂 No new commits since stash
+
+# ❌ Mistyped command
+git all .  # ❌ Wrong Git command
+
+# ✅ Stage specific new file (likely unstashed or missed)
+git add .  # 📥 Catch all again
+
+# ✅ Confirm staging
+git status  # 👀 "shortcut" file staged
+
+# ✅ Final commit with message
+git commit -m "saved 4 files"  # 💾 Commit new file
+
+# 📜 Check final log
+git log  # ✅ New commit added
+
+
+
+
+# 🎯 Apply previously saved stash
+git stash pop  # 🔁 Restores latest stashed changes (applies + removes)
+
+# ✅ Shows what's back:
+#  - Two new files staged
+#  - Two modified files not yet staged
+#  - Automatically drops the stash after applying
+Dropped refs/stash@{0} (...)  # 🗑️ This stash is now gone
+
+# ➕ Add all changes (staged + modified)
+git add .  # 📥 Stage everything again
+
+# 📦 Stash again (snapshot current staged + modified files)
+git stash  # 🧳 Save working state before new actions
+
+# 🔁 Apply that stash again (useful if something went wrong)
+git stash pop  # 🌀 Restore stashed work again
+
+# 📌 Same as before: new + modified files
+Dropped refs/stash@{0} (...)  # 📉 Stash used and removed again
+
+# ✅ Stage everything again
+git add .  # 🧾 Prepare for commit
+
+# 🔒 Save current state again (maybe to retry or inspect later)
+git stash  # 📦 Another stash created
+
+# ❌ Clean up: delete all stashes
+git stash clear  # 🧹 Clears all saved stash entries
+
+
+
+# 🔗 Add a remote origin (your GitHub repo)
+git remote add origin https://github.com/rishirajpro9/bhai-ka-test-repository-hai-git  # 🌐 Connect to GitHub
+
+# 🔍 View all remotes linked to this repo
+git remote -v  # 👁️ Verifies fetch & push URLs
+
+# 🚀 Push local master branch to remote origin (GitHub)
+git push origin master  # ✅ Upload your commits to GitHub
+
+# 🔐 GitHub asks for authentication via browser (1st time or expired token)
+info: please complete authentication in your browser...  # 🔓 OAuth or PAT-based sign-in
+
+# 📤 Push successful
+Enumerating objects: ✅
+Compressing & Writing: ✅
+remote: Resolving deltas: ✅
+
+# 📬 Confirms push
+To https://github.com/rishirajpro9/bhai-ka-test-repository-hai-git
+ * [new branch]      master -> master  # 🎉 Remote repo now has your code!
+
+
+
